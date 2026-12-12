@@ -281,7 +281,7 @@ export default function Home() {
   function openSaved(item:SavedResult){setPlayerName(item.playerName);setBatterSide(item.batterSide);setResult(item.result);setStatus(`${item.playerName} の過去結果を開きました。`);window.scrollTo({top:document.body.scrollHeight*.45,behavior:'smooth'})}
   function savePdf(){window.print()}
 async function shareApp() {
-  const url = window.location.origin;
+  const url = 'https://batting-form-analyzer-visual.vercel.app';
 
   try {
     if (navigator.share) {
