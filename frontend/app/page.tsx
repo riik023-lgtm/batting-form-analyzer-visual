@@ -280,7 +280,30 @@ export default function Home() {
   async function removeHistory(id:string){await deleteResultLocal(id);await refreshHistory()}
   function openSaved(item:SavedResult){setPlayerName(item.playerName);setBatterSide(item.batterSide);setResult(item.result);setStatus(`${item.playerName} の過去結果を開きました。`);window.scrollTo({top:document.body.scrollHeight*.45,behavior:'smooth'})}
   function savePdf(){window.print()}
-  async function shareApp(){const url=window.location.origin;try{if(navigator.share)await navigator.share({title:'打撃フォーム分析 Visual',text:'8項目の計測箇所を画像で確認できる打撃フォーム分析です。',url});else{await navigator.clipboard.writeText(url);setStatus('共有リンクをコピーしました。')}}catch{}}
+async function shareApp() {
+  const url = window.location.origin;
+
+  try {
+    if (navigator.share) {
+      await navigator.share({
+        title: '打撃フォーム可視化分析',
+        text: '8項目を可視化できる打撃フォーム分析アプリです。',
+        url,
+      });
+      return;
+    }
+  } catch (error) {
+    // 共有画面を閉じた場合などはURLコピーへ切り替える
+  }
+
+  try {
+    await navigator.clipboard.writeText(url);
+    setStatus('共有リンクをコピーしました。');
+    alert('共有リンクをコピーしました！');
+  } catch {
+    prompt('このURLをコピーして共有してください', url);
+  }
+}
 
   const features=result?.features||[]; const visuals=result?.measurement_visuals||[];
   const closeCount=features.filter((r:any)=>['かなり近い','やや近い'].includes(r['比較判定'])).length;
